@@ -1,0 +1,33 @@
+from rest_framework import serializers
+from rest_framework.serializers import ModelSerializer, SerializerMethodField
+from .models import Client
+
+class ClientSerializer(ModelSerializer):
+    token = SerializerMethodField()
+    
+    class Meta:
+        model = Client
+        fields = [
+            'email',
+            'password',
+            'token',
+        ]
+        extra_kwargs = {
+            "password" : {"write_only" : True},
+            "token" : {"read_only" : True}
+        }
+        
+    def update(self, user, validated_data):
+        new_password = validated_data.pop("password", None)
+        if new_password:
+            user.set_password(new_password)
+        return super().update(user, validated_data)
+    
+    def create(self, validated_data):
+        return Client.objects.create_client(**validated_data)
+        
+    def get_token(self, user):
+        return user.auth_token.key
+    
+
+    
