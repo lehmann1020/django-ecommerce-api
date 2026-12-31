@@ -16,10 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from django.http import HttpResponse
-
-def home(request):
-    return HttpResponse("<h1>Matthew Lehmann Code Platoon E-Commerce Project</h1>")
+from .views import home
 
 urlpatterns = [
     path('admin/', admin.site.urls),
