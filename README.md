@@ -2,7 +2,7 @@
 
 A RESTful e-commerce back end built with Django, Django REST Framework and PostgreSQL, with token authentication. Users can browse items, manage a shopping cart and check out.
 
-![API example](./docs/screenshot.png)
+![The items endpoint in the Django REST Framework browser view](./docs/screenshot.png)
 
 **Deployed API:** https://cp-ecom-proj.onrender.com
 
