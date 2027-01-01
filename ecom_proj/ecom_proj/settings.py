@@ -67,6 +67,16 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# HTTPS hardening for production. Render terminates HTTPS at its proxy and tells Django
+# the original scheme through the X-Forwarded-Proto header.
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    # Start short so a mistake is easy to undo; raise it once the site has run fine for a while.
+    SECURE_HSTS_SECONDS = 3600
+
 ROOT_URLCONF = 'ecom_proj.urls'
 
 TEMPLATES = [
