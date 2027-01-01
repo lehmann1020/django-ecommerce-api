@@ -60,7 +60,7 @@ Without Docker, run `./db_set_up.sh` to set up a local PostgreSQL database, then
 
 ## Tests
 
-The project has 47 automated tests in `ecom_proj/tests`, covering auth, items, carts and permissions:
+The project has 48 automated tests in `ecom_proj/tests`, covering auth, items, carts and permissions:
 
 ```sh
 python manage.py test

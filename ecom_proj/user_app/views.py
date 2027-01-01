@@ -3,6 +3,7 @@ from .serializers import ClientSerializer
 from .models import Token
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.throttling import ScopedRateThrottle
 from django.contrib.auth import login, logout, authenticate
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.permissions import IsAuthenticated, AllowAny
@@ -16,6 +17,8 @@ remember users are not CRUD so ensure to to allow for all user actions
 class RegisterUser(APIView):
     authentication_classes = []
     permission_classes = [ AllowAny ]
+    throttle_classes = [ ScopedRateThrottle ]
+    throttle_scope = "auth"
     
     def post(self, request):
         request_data = request.data.copy()
@@ -30,6 +33,8 @@ class RegisterUser(APIView):
 class LogIn(APIView):
     authentication_classes = []
     permission_classes = [ AllowAny ]
+    throttle_classes = [ ScopedRateThrottle ]
+    throttle_scope = "auth"
     
     def post(self, request):
         request_data = request.data.copy()

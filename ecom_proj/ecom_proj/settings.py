@@ -12,6 +12,8 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 
 from pathlib import Path
 import os
+import sys
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,11 +22,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('SECRET_KEY', default='django-insecure-_i0ol!xs#47489m9!(r_n!391h1+m^o-t8ubp&j8h-qj%d=f78')
-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = 'RENDER' not in os.environ
+
+# SECURITY WARNING: keep the secret key used in production secret!
+# Production (Render) must supply SECRET_KEY; only local development may use the fallback.
+SECRET_KEY = os.environ.get('SECRET_KEY')
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = 'django-insecure-dev-only-key-never-used-in-production'
+    else:
+        raise ImproperlyConfigured('The SECRET_KEY environment variable is required in production.')
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
 
@@ -129,6 +137,12 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
+    # Rate limit for the login and register endpoints (see throttle_scope in user_app/views.py).
+    # The test suite registers and logs in far more than 10 times a minute, so it gets a high limit.
+    # tests/test_48_auth_rate_limit.py checks that the real limit blocks.
+    "DEFAULT_THROTTLE_RATES": {
+        "auth": "10000/min" if "test" in sys.argv[1:2] else "10/min",
+    },
 }
 
 
